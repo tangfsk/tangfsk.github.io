@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>每日都要開心過</title>
+  <style>
+    :root {
+      --color-bg-grad-1: #1e1b4b;
+      --color-bg-grad-2: #7e22ce;
+      --color-bg-grad-3: #f97316;
+      --color-bg-grad-4: #db2777;
+      --color-glass-bg: rgba(255, 255, 255, 0.12);
+      --color-glass-bg-strong: rgba(255, 255, 255, 0.18);
+      --color-glass-border: rgba(255, 255, 255, 0.28);
+      --color-glass-border-strong: rgba(255, 255, 255, 0.42);
+      --color-fg: #f8fafc;
+      --color-fg-soft: rgba(248, 250, 252, 0.78);
+      --color-fg-mute: rgba(248, 250, 252, 0.58);
+      --color-accent: #fbbf24;
+      --color-accent-fg: #1e1b4b;
+      --blur-glass: 18px;
+      --blur-glass-strong: 32px;
+      --radius-sm: 10px;
+      --radius-md: 18px;
+      --radius-lg: 28px;
+      --radius-pill: 999px;
+      --shadow-glass: 0 8px 32px rgba(15, 23, 42, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      --shadow-lift: 0 20px 60px rgba(15, 23, 42, 0.35);
+      --font-display: 'PingFang TC', 'Noto Sans TC', system-ui, -apple-system, sans-serif;
+      --font-body: 'PingFang TC', 'Noto Sans TC', system-ui, sans-serif;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body);
+      background: var(--color-bg-grad-1);
+      color: var(--color-fg);
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.7;
+    }
+    .bg-grad {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      z-index: -1;
+      background: 
+        radial-gradient(circle at 20% 20%, var(--color-bg-grad-2) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, var(--color-bg-grad-3) 0%, transparent 50%),
+        radial-gradient(circle at 50% 50%, var(--color-bg-grad-4) 0%, transparent 60%),
+        var(--color-bg-grad-1);
+    }
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 40px 24px;
+    }
+    .glass {
+      background: var(--color-glass-bg);
+      backdrop-filter: blur(var(--blur-glass));
+      -webkit-backdrop-filter: blur(var(--blur-glass));
+      border: 1px solid var(--color-glass-border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-glass);
+      padding: 40px;
+      margin-bottom: 32px;
+    }
+    .hero {
+      text-align: center;
+      padding: 80px 40px;
+    }
+    h1 {
+      font-size: clamp(36px, 8vw, 72px);
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 24px;
+      background: linear-gradient(135deg, #fff 0%, var(--color-accent) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero p {
+      font-size: 20px;
+      color: var(--color-fg-soft);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    h2 {
+      font-size: clamp(24px, 4vw, 32px);
+      font-weight: 600;
+      margin-bottom: 24px;
+      color: var(--color-fg);
+    }
+    .quote {
+      font-size: 28px;
+      font-weight: 600;
+      text-align: center;
+      color: var(--color-accent);
+      margin: 40px 0;
+      padding: 32px;
+      background: var(--color-glass-bg-strong);
+      backdrop-filter: blur(var(--blur-glass-strong));
+      border: 1px solid var(--color-glass-border-strong);
+      border-radius: var(--radius-lg);
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 24px;
+      margin: 32px 0;
+    }
+    .card {
+      background: var(--color-glass-bg);
+      backdrop-filter: blur(var(--blur-glass));
+      border: 1px solid var(--color-glass-border);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      text-align: center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-lift);
+    }
+    .card-icon {
+      font-size: 48px;
+      margin-bottom: 16px;
+    }
+    .card h3 {
+      font-size: 20px;
+      margin-bottom: 12px;
+      color: var(--color-accent);
+    }
+    .card p {
+      color: var(--color-fg-soft);
+      font-size: 15px;
+    }
+    .tips {
+      display: grid;
+      gap: 16px;
+      margin: 24px 0;
+    }
+    .tip {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 20px;
+      background: var(--color-glass-bg);
+      border: 1px solid var(--color-glass-border);
+      border-radius: var(--radius-md);
+    }
+    .tip-num {
+      width: 32px;
+      height: 32px;
+      background: var(--color-accent);
+      color: var(--color-accent-fg);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+    .tip-text {
+      color: var(--color-fg-soft);
+    }
+    .btn {
+      display: inline-block;
+      padding: 16px 40px;
+      background: var(--color-accent);
+      color: var(--color-accent-fg);
+      font-size: 18px;
+      font-weight: 600;
+      border: none;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 8px 32px rgba(251, 191, 36, 0.4);
+    }
+    .text-center { text-align: center; }
+    .mt-4 { margin-top: 32px; }
+    .footer {
+      text-align: center;
+      padding: 40px;
+      color: var(--color-fg-mute);
+      font-size: 14px;
+    }
+    .heart { color: #f97316; }
+    @media (max-width: 600px) {
+      .glass { padding: 24px; }
+      .hero { padding: 48px 24px; }
+      .quote { font-size: 22px; padding: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-grad"></div>
+  
+  <div class="container">
+    <!-- Hero Section -->
+    <section class="glass hero">
+      <h1>🌈 每日都要開心過</h1>
+      <p>穩定情緒，保持良好正面積極心態<br>美好的一天，從此刻開始</p>
+    </section>
+
+    <!-- Quote Section -->
+    <section class="glass">
+      <div class="quote">
+        "今天的你，很棒。<br>明天，也會一樣好。"
+      </div>
+    </section>
+
+    <!-- Why It Matters -->
+    <section class="glass">
+      <h2>💪 保持正面心態的重要性</h2>
+      <div class="tips">
+        <div class="tip">
+          <div class="tip-num">1</div>
+          <div class="tip-text"><strong>更快樂的生活</strong> — 正面的心態讓我們更容易感受到生活中的美好，即使是小事情也能帶來滿足感。</div>
+        </div>
+        <div class="tip">
+          <div class="tip-num">2</div>
+          <div class="tip-text"><strong>更好的健康</strong> — 研究顯示，快樂的人往往更健康，免疫系統更強大。</div>
+        </div>
+        <div class="tip">
+          <div class="tip-num">3</div>
+          <div class="tip-text"><strong>更強的抗壓力</strong> — 積極的心態幫助我們更好地面對挑戰和困難。</div>
+        </div>
+        <div class="tip">
+          <div class="tip-num">4</div>
+          <div class="tip-text"><strong>更好的人際關係</strong> — 快樂的人更容易與他人建立正向的連結。</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Daily Tips -->
+    <section class="glass">
+      <h2>🌻 每日開心小提示</h2>
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-icon">🌅</div>
+          <h3>感恩早晨</h3>
+          <p>起床後先感謝今天的到來，給自己一個微笑</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">💪</div>
+          <h3>肯定自己</h3>
+          <p>每天告訴自己：我做得很好，我值得被愛</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🎯</div>
+          <h3>設定小目標</h3>
+          <p>完成一件小事就值得慶祝，累積成就感</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🤝</div>
+          <h3>關心身邊人</h3>
+          <p>一個問候、一句關心，讓愛流動起來</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🌿</div>
+          <h3>放慢腳步</h3>
+          <p>深呼吸，感受當下，這一刻就是最好的一刻</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">😴</div>
+          <h3>好好休息</h3>
+          <p>睡眠是最好的修復，給自己充足的休息</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Action -->
+    <section class="glass text-center">
+      <h2>✨ 從今天開始</h2>
+      <p style="color: var(--color-fg-soft); margin-bottom: 24px; font-size: 18px;">
+        不需要等到明天，此刻就是最好的開始
+      </p>
+      <a href="#" class="btn" onclick="showLove()">❤️ 送給今天的自己</a>
+    </section>
+
+    <!-- Footer -->
+    <div class="footer">
+      <p>記住：你很重要，你的感受很重要，<span class="heart">你值得被愛</span> 💛</p>
+      <p style="margin-top: 12px;">每一天都是嶄新的開始 🌟</p>
+    </div>
+  </div>
+
+  <script>
+    function showLove() {
+      const messages = [
+        '你真的很棒！🌟',
+        '今天的你，很美麗 💫',
+        '我愛你 ❤️',
+        '你是獨一無二的 ✨',
+        '加油！你做得很好 💪'
+      ];
+      const randomMsg = messages[Math.floor(Math.random() * messages.length)];
+      alert(randomMsg);
+    }
+  </script>
+</body>
+</html>
